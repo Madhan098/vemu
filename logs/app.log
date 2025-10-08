@@ -1,0 +1,145 @@
+2025-09-12 09:31:08,898 - main - INFO - [main.py:846] - Found existing tables: ['complaints', 'students', 'transactions', 'users']
+2025-09-12 09:31:08,908 - main - INFO - [main.py:850] - Database tables ready
+2025-09-12 09:31:08,941 - main - INFO - [main.py:867] - Admin user already exists
+2025-09-12 09:31:08,941 - main - INFO - [main.py:880] - Demo employee user already exists
+2025-09-12 09:31:08,941 - main - INFO - [main.py:883] - Database initialization completed successfully
+2025-09-12 09:31:11,128 - main - INFO - [main.py:846] - Found existing tables: ['complaints', 'students', 'transactions', 'users']
+2025-09-12 09:31:11,130 - main - INFO - [main.py:850] - Database tables ready
+2025-09-12 09:31:11,157 - main - INFO - [main.py:867] - Admin user already exists
+2025-09-12 09:31:11,157 - main - INFO - [main.py:880] - Demo employee user already exists
+2025-09-12 09:31:11,160 - main - INFO - [main.py:883] - Database initialization completed successfully
+2025-09-12 09:57:16,196 - main - INFO - [main.py:846] - Found existing tables: ['complaints', 'students', 'transactions', 'users']
+2025-09-12 09:57:16,204 - main - INFO - [main.py:850] - Database tables ready
+2025-09-12 09:57:16,220 - main - INFO - [main.py:867] - Admin user already exists
+2025-09-12 09:57:16,220 - main - INFO - [main.py:880] - Demo employee user already exists
+2025-09-12 09:57:16,220 - main - INFO - [main.py:883] - Database initialization completed successfully
+2025-09-12 09:57:18,536 - main - INFO - [main.py:846] - Found existing tables: ['complaints', 'students', 'transactions', 'users']
+2025-09-12 09:57:18,536 - main - INFO - [main.py:850] - Database tables ready
+2025-09-12 09:57:18,553 - main - INFO - [main.py:867] - Admin user already exists
+2025-09-12 09:57:18,553 - main - INFO - [main.py:880] - Demo employee user already exists
+2025-09-12 09:57:18,556 - main - INFO - [main.py:883] - Database initialization completed successfully
+2025-09-12 10:12:27,487 - main - INFO - [main.py:846] - Found existing tables: ['complaints', 'students', 'transactions', 'users']
+2025-09-12 10:12:27,490 - main - INFO - [main.py:850] - Database tables ready
+2025-09-12 10:12:27,509 - main - INFO - [main.py:867] - Admin user already exists
+2025-09-12 10:12:27,511 - main - INFO - [main.py:880] - Demo employee user already exists
+2025-09-12 10:12:27,511 - main - INFO - [main.py:883] - Database initialization completed successfully
+2025-09-12 10:12:29,773 - main - INFO - [main.py:846] - Found existing tables: ['complaints', 'students', 'transactions', 'users']
+2025-09-12 10:12:29,773 - main - INFO - [main.py:850] - Database tables ready
+2025-09-12 10:12:29,786 - main - INFO - [main.py:867] - Admin user already exists
+2025-09-12 10:12:29,786 - main - INFO - [main.py:880] - Demo employee user already exists
+2025-09-12 10:12:29,796 - main - INFO - [main.py:883] - Database initialization completed successfully
+2025-10-08 06:25:02,875 - main - INFO - [main.py:846] - Found existing tables: ['students', 'transactions', 'users', 'complaints']
+2025-10-08 06:25:04,878 - main - INFO - [main.py:850] - Database tables ready
+2025-10-08 06:25:06,036 - main - INFO - [main.py:867] - Admin user already exists
+2025-10-08 06:25:06,037 - main - INFO - [main.py:880] - Demo employee user already exists
+2025-10-08 06:25:06,401 - main - INFO - [main.py:883] - Database initialization completed successfully
+2025-10-08 06:25:12,277 - main - INFO - [main.py:846] - Found existing tables: ['students', 'transactions', 'users', 'complaints']
+2025-10-08 06:25:14,055 - main - INFO - [main.py:850] - Database tables ready
+2025-10-08 06:25:15,085 - main - INFO - [main.py:867] - Admin user already exists
+2025-10-08 06:25:15,085 - main - INFO - [main.py:880] - Demo employee user already exists
+2025-10-08 06:25:15,356 - main - INFO - [main.py:883] - Database initialization completed successfully
+2025-10-08 06:45:49,038 - main - INFO - [main.py:1152] - Found existing tables: ['students', 'transactions', 'users', 'complaints']
+2025-10-08 06:45:50,985 - main - INFO - [main.py:1156] - Database tables ready
+2025-10-08 06:45:51,941 - main - INFO - [main.py:1173] - Admin user already exists
+2025-10-08 06:45:51,941 - main - INFO - [main.py:1186] - Demo employee user already exists
+2025-10-08 06:45:52,250 - main - INFO - [main.py:1189] - Database initialization completed successfully
+2025-10-08 06:45:59,334 - main - INFO - [main.py:1152] - Found existing tables: ['students', 'transactions', 'users', 'complaints']
+2025-10-08 06:46:01,586 - main - INFO - [main.py:1156] - Database tables ready
+2025-10-08 06:46:02,821 - main - INFO - [main.py:1173] - Admin user already exists
+2025-10-08 06:46:02,821 - main - INFO - [main.py:1186] - Demo employee user already exists
+2025-10-08 06:46:03,151 - main - INFO - [main.py:1189] - Database initialization completed successfully
+2025-10-08 06:46:19,199 - main - INFO - [main.py:1152] - Found existing tables: ['students', 'transactions', 'users', 'complaints']
+2025-10-08 06:46:21,259 - main - INFO - [main.py:1156] - Database tables ready
+2025-10-08 06:46:22,641 - main - INFO - [main.py:1173] - Admin user already exists
+2025-10-08 06:46:22,641 - main - INFO - [main.py:1186] - Demo employee user already exists
+2025-10-08 06:46:23,520 - main - INFO - [main.py:1189] - Database initialization completed successfully
+2025-10-08 06:46:35,695 - main - INFO - [main.py:1152] - Found existing tables: ['students', 'transactions', 'users', 'complaints']
+2025-10-08 06:46:37,971 - main - INFO - [main.py:1156] - Database tables ready
+2025-10-08 06:46:39,167 - main - INFO - [main.py:1173] - Admin user already exists
+2025-10-08 06:46:39,168 - main - INFO - [main.py:1186] - Demo employee user already exists
+2025-10-08 06:46:39,577 - main - INFO - [main.py:1189] - Database initialization completed successfully
+2025-10-08 06:46:46,539 - main - INFO - [main.py:1152] - Found existing tables: ['students', 'transactions', 'users', 'complaints']
+2025-10-08 06:46:48,469 - main - INFO - [main.py:1156] - Database tables ready
+2025-10-08 06:46:49,510 - main - INFO - [main.py:1173] - Admin user already exists
+2025-10-08 06:46:49,510 - main - INFO - [main.py:1186] - Demo employee user already exists
+2025-10-08 06:46:49,816 - main - INFO - [main.py:1189] - Database initialization completed successfully
+2025-10-08 06:54:02,153 - main - INFO - [main.py:1152] - Found existing tables: ['students', 'transactions', 'users', 'complaints']
+2025-10-08 06:54:02,190 - main - INFO - [main.py:1152] - Found existing tables: ['students', 'transactions', 'users', 'complaints']
+2025-10-08 06:54:04,100 - main - INFO - [main.py:1156] - Database tables ready
+2025-10-08 06:54:04,167 - main - INFO - [main.py:1156] - Database tables ready
+2025-10-08 06:54:05,374 - main - INFO - [main.py:1173] - Admin user already exists
+2025-10-08 06:54:05,374 - main - INFO - [main.py:1186] - Demo employee user already exists
+2025-10-08 06:54:05,387 - main - INFO - [main.py:1173] - Admin user already exists
+2025-10-08 06:54:05,388 - main - INFO - [main.py:1186] - Demo employee user already exists
+2025-10-08 06:54:05,986 - main - INFO - [main.py:1189] - Database initialization completed successfully
+2025-10-08 06:54:06,085 - main - INFO - [main.py:1189] - Database initialization completed successfully
+2025-10-08 06:55:00,297 - main - INFO - [main.py:1152] - Found existing tables: ['students', 'transactions', 'users', 'complaints']
+2025-10-08 06:55:00,307 - main - INFO - [main.py:1152] - Found existing tables: ['students', 'transactions', 'users', 'complaints']
+2025-10-08 06:55:03,426 - main - INFO - [main.py:1156] - Database tables ready
+2025-10-08 06:55:03,450 - main - INFO - [main.py:1156] - Database tables ready
+2025-10-08 06:55:04,418 - main - INFO - [main.py:1173] - Admin user already exists
+2025-10-08 06:55:04,419 - main - INFO - [main.py:1186] - Demo employee user already exists
+2025-10-08 06:55:04,418 - main - INFO - [main.py:1173] - Admin user already exists
+2025-10-08 06:55:04,420 - main - INFO - [main.py:1186] - Demo employee user already exists
+2025-10-08 06:55:04,707 - main - INFO - [main.py:1189] - Database initialization completed successfully
+2025-10-08 06:55:04,711 - main - INFO - [main.py:1189] - Database initialization completed successfully
+2025-10-08 06:55:36,433 - main - INFO - [main.py:1152] - Found existing tables: ['students', 'transactions', 'users', 'complaints']
+2025-10-08 06:55:38,208 - main - INFO - [main.py:1156] - Database tables ready
+2025-10-08 06:55:39,213 - main - INFO - [main.py:1173] - Admin user already exists
+2025-10-08 06:55:39,214 - main - INFO - [main.py:1186] - Demo employee user already exists
+2025-10-08 06:55:39,539 - main - INFO - [main.py:1189] - Database initialization completed successfully
+2025-10-08 06:55:46,297 - main - INFO - [main.py:1152] - Found existing tables: ['students', 'transactions', 'users', 'complaints']
+2025-10-08 06:55:48,590 - main - INFO - [main.py:1156] - Database tables ready
+2025-10-08 06:55:49,574 - main - INFO - [main.py:1173] - Admin user already exists
+2025-10-08 06:55:49,575 - main - INFO - [main.py:1186] - Demo employee user already exists
+2025-10-08 06:55:49,862 - main - INFO - [main.py:1189] - Database initialization completed successfully
+2025-10-08 06:57:01,848 - main - INFO - [main.py:1152] - Found existing tables: ['students', 'transactions', 'users', 'complaints']
+2025-10-08 06:57:01,932 - main - INFO - [main.py:1152] - Found existing tables: ['students', 'transactions', 'users', 'complaints']
+2025-10-08 06:57:03,698 - main - INFO - [main.py:1156] - Database tables ready
+2025-10-08 06:57:03,774 - main - INFO - [main.py:1156] - Database tables ready
+2025-10-08 06:57:04,737 - main - INFO - [main.py:1173] - Admin user already exists
+2025-10-08 06:57:04,738 - main - INFO - [main.py:1186] - Demo employee user already exists
+2025-10-08 06:57:04,737 - main - INFO - [main.py:1173] - Admin user already exists
+2025-10-08 06:57:04,738 - main - INFO - [main.py:1186] - Demo employee user already exists
+2025-10-08 06:57:05,044 - main - INFO - [main.py:1189] - Database initialization completed successfully
+2025-10-08 06:57:05,044 - main - INFO - [main.py:1189] - Database initialization completed successfully
+2025-10-08 06:57:58,472 - main - INFO - [main.py:1152] - Found existing tables: ['students', 'transactions', 'users', 'complaints']
+2025-10-08 06:57:58,490 - main - INFO - [main.py:1152] - Found existing tables: ['students', 'transactions', 'users', 'complaints']
+2025-10-08 06:58:00,251 - main - INFO - [main.py:1156] - Database tables ready
+2025-10-08 06:58:00,303 - main - INFO - [main.py:1156] - Database tables ready
+2025-10-08 06:58:01,267 - main - INFO - [main.py:1173] - Admin user already exists
+2025-10-08 06:58:01,268 - main - INFO - [main.py:1186] - Demo employee user already exists
+2025-10-08 06:58:01,292 - main - INFO - [main.py:1173] - Admin user already exists
+2025-10-08 06:58:01,294 - main - INFO - [main.py:1186] - Demo employee user already exists
+2025-10-08 06:58:01,856 - main - INFO - [main.py:1189] - Database initialization completed successfully
+2025-10-08 06:58:01,912 - main - INFO - [main.py:1189] - Database initialization completed successfully
+2025-10-08 07:00:58,027 - main - INFO - [main.py:1152] - Found existing tables: ['students', 'transactions', 'users', 'complaints']
+2025-10-08 07:00:59,818 - main - INFO - [main.py:1156] - Database tables ready
+2025-10-08 07:01:00,815 - main - INFO - [main.py:1173] - Admin user already exists
+2025-10-08 07:01:00,816 - main - INFO - [main.py:1186] - Demo employee user already exists
+2025-10-08 07:01:01,094 - main - INFO - [main.py:1189] - Database initialization completed successfully
+2025-10-08 07:01:10,192 - main - INFO - [main.py:1152] - Found existing tables: ['students', 'transactions', 'users', 'complaints']
+2025-10-08 07:01:12,155 - main - INFO - [main.py:1156] - Database tables ready
+2025-10-08 07:01:13,471 - main - INFO - [main.py:1173] - Admin user already exists
+2025-10-08 07:01:13,472 - main - INFO - [main.py:1186] - Demo employee user already exists
+2025-10-08 07:01:13,818 - main - INFO - [main.py:1189] - Database initialization completed successfully
+2025-10-08 07:09:51,700 - main - INFO - [main.py:1152] - Found existing tables: ['students', 'transactions', 'users', 'complaints']
+2025-10-08 07:09:53,777 - main - INFO - [main.py:1156] - Database tables ready
+2025-10-08 07:09:54,795 - main - INFO - [main.py:1173] - Admin user already exists
+2025-10-08 07:09:54,796 - main - INFO - [main.py:1186] - Demo employee user already exists
+2025-10-08 07:09:55,097 - main - INFO - [main.py:1189] - Database initialization completed successfully
+2025-10-08 07:10:01,856 - main - INFO - [main.py:1152] - Found existing tables: ['students', 'transactions', 'users', 'complaints']
+2025-10-08 07:10:03,913 - main - INFO - [main.py:1156] - Database tables ready
+2025-10-08 07:10:04,932 - main - INFO - [main.py:1173] - Admin user already exists
+2025-10-08 07:10:04,933 - main - INFO - [main.py:1186] - Demo employee user already exists
+2025-10-08 07:10:05,240 - main - INFO - [main.py:1189] - Database initialization completed successfully
+2025-10-08 07:10:40,554 - main - INFO - [main.py:1152] - Found existing tables: ['students', 'transactions', 'users', 'complaints']
+2025-10-08 07:10:44,403 - main - INFO - [main.py:1156] - Database tables ready
+2025-10-08 07:10:45,381 - main - INFO - [main.py:1173] - Admin user already exists
+2025-10-08 07:10:45,382 - main - INFO - [main.py:1186] - Demo employee user already exists
+2025-10-08 07:10:45,661 - main - INFO - [main.py:1189] - Database initialization completed successfully
+2025-10-08 07:10:52,222 - main - INFO - [main.py:1152] - Found existing tables: ['students', 'transactions', 'users', 'complaints']
+2025-10-08 07:10:54,230 - main - INFO - [main.py:1156] - Database tables ready
+2025-10-08 07:10:55,212 - main - INFO - [main.py:1173] - Admin user already exists
+2025-10-08 07:10:55,213 - main - INFO - [main.py:1186] - Demo employee user already exists
+2025-10-08 07:10:55,483 - main - INFO - [main.py:1189] - Database initialization completed successfully

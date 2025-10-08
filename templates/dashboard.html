@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Dashboard - VEMU Fee Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4f46e5;
+            --secondary-color: #6366f1;
+            --success-color: #10b981;
+            --error-color: #ef4444;
+            --warning-color: #f59e0b;
+            --background-color: #f8fafc;
+            --text-primary: #1e293b;
+            --text-secondary: #475569;
+            --border-color: #e2e8f0;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--background-color);
+            color: var(--text-primary);
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.15);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: var(--error-color);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+            transform: translateY(-2px);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border-color);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .card-icon {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border-color);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .priority-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .priority-immediate {
+            background: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+        }
+
+        .priority-24hrs {
+            background: #fef3c7;
+            color: #d97706;
+            border: 1px solid #fed7aa;
+        }
+
+        .priority-normal {
+            background: #f0f9ff;
+            color: #0369a1;
+            border: 1px solid #bae6fd;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .table th,
+        .table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .table th {
+            background: var(--background-color);
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .table tbody tr:hover {
+            background: var(--background-color);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: var(--card-bg);
+            color: var(--text-primary);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: var(--card-bg);
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .close {
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: color 0.3s ease;
+        }
+
+        .close:hover {
+            color: var(--error-color);
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border: 1px solid;
+        }
+
+        .alert-success {
+            background: #f0fdf4;
+            color: #166534;
+            border-color: #bbf7d0;
+        }
+
+        .alert-error {
+            background: #fef2f2;
+            color: #dc2626;
+            border-color: #fecaca;
+        }
+
+        .alert-warning {
+            background: #fef3c7;
+            color: #d97706;
+            border-color: #fed7aa;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .spinner {
+            border: 4px solid var(--border-color);
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .file-upload {
+            border: 2px dashed var(--border-color);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .file-upload:hover {
+            border-color: var(--primary-color);
+            background: rgba(79, 70, 229, 0.05);
+        }
+
+        .file-upload.dragover {
+            border-color: var(--primary-color);
+            background: rgba(79, 70, 229, 0.1);
+        }
+
+        .btn-success {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+            transform: translateY(-2px);
+        }
+
+        .btn-warning {
+            background: var(--warning-color);
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background: #d97706;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-content {
+                margin: 10% auto;
+                width: 95%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fas fa-graduation-cap"></i> VEMU Fee Management
+        </div>
+        <div class="nav-actions">
+            <button class="btn btn-primary" onclick="showBulkUploadModal()">
+                <i class="fas fa-upload"></i> Bulk Upload
+            </button>
+            <button class="btn btn-primary" onclick="showAddStudentModal()">
+                <i class="fas fa-user-plus"></i> Add Student
+            </button>
+            <button class="btn btn-danger" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Statistics Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon" style="color: var(--primary-color);">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-value" id="totalStudents">0</div>
+                <div class="stat-label">Total Students</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="color: var(--success-color);">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="stat-value" id="paidStudents">0</div>
+                <div class="stat-label">Fees Paid</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="color: var(--warning-color);">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="stat-value" id="pendingStudents">0</div>
+                <div class="stat-label">Pending Fees</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="color: var(--error-color);">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="stat-value" id="immediateComplaints">0</div>
+                <div class="stat-label">Immediate Complaints</div>
+            </div>
+        </div>
+
+        <!-- Dashboard Grid -->
+        <div class="dashboard-grid">
+            <!-- Immediate Complaints -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Immediate Action Required</h3>
+                    <i class="fas fa-exclamation-triangle card-icon" style="color: var(--error-color);"></i>
+                </div>
+                <div id="immediateComplaintsList">
+                    <div class="loading">
+                        <div class="spinner"></div>
+                        <p>Loading complaints...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Due List -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Students with Due Fees</h3>
+                    <i class="fas fa-money-bill-wave card-icon" style="color: var(--warning-color);"></i>
+                </div>
+                <div id="dueList">
+                    <div class="loading">
+                        <div class="spinner"></div>
+                        <p>Loading due list...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Transactions -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Recent Transactions</h3>
+                    <i class="fas fa-exchange-alt card-icon" style="color: var(--success-color);"></i>
+                </div>
+                <div id="recentTransactions">
+                    <div class="loading">
+                        <div class="spinner"></div>
+                        <p>Loading transactions...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- All Students -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">All Students</h3>
+                    <i class="fas fa-list card-icon"></i>
+                </div>
+                <div id="allStudents">
+                    <div class="loading">
+                        <div class="spinner"></div>
+                        <p>Loading students...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bulk Upload Modal -->
+    <div id="bulkUploadModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Bulk Student Upload</h3>
+                <span class="close" onclick="closeModal('bulkUploadModal')">&times;</span>
+            </div>
+            <form id="bulkUploadForm" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="bulkFile">Upload CSV/Excel File</label>
+                    <div class="file-upload" onclick="document.getElementById('bulkFile').click()">
+                        <i class="fas fa-cloud-upload-alt" style="font-size: 2rem; color: var(--primary-color); margin-bottom: 1rem;"></i>
+                        <p>Click to upload or drag and drop</p>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Supports CSV, XLS, XLSX files</p>
+                        <input type="file" id="bulkFile" name="file" accept=".csv,.xlsx,.xls" style="display: none;">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn btn-success" style="width: 100%;">
+                        <i class="fas fa-upload"></i> Upload Students
+                    </button>
+                </div>
+            </form>
+            <div id="bulkUploadResult"></div>
+        </div>
+    </div>
+
+    <!-- Add Student Modal -->
+    <div id="addStudentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Add New Student</h3>
+                <span class="close" onclick="closeModal('addStudentModal')">&times;</span>
+            </div>
+            <form id="addStudentForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="studentName">Student Name *</label>
+                        <input type="text" id="studentName" name="name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="rollNumber">Roll Number *</label>
+                        <input type="text" id="rollNumber" name="rollNumber" class="form-control" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="gender">Gender *</label>
+                        <select id="gender" name="gender" class="form-control" required>
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="branch">Branch *</label>
+                        <select id="branch" name="branch" class="form-control" required>
+                            <option value="">Select Branch</option>
+                            <option value="CSE">CSE</option>
+                            <option value="ECE">ECE</option>
+                            <option value="EEE">EEE</option>
+                            <option value="ME">ME</option>
+                            <option value="CE">CE</option>
+                            <option value="CSE-AI">CSE-AI</option>
+                            <option value="CSE-AI/ML">CSE-AI/ML</option>
+                            <option value="CSE-AIDS">CSE-AIDS</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="section">Section</label>
+                        <select id="section" name="section" class="form-control">
+                            <option value="">Select Section</option>
+                            <option value="A">A</option>
+                            <option value="B">B</option>
+                            <option value="C">C</option>
+                            <option value="D">D</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="academicYear">Academic Year *</label>
+                        <input type="text" id="academicYear" name="academicYear" class="form-control" placeholder="2024-25" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="category">Category *</label>
+                        <select id="category" name="category" class="form-control" required>
+                            <option value="">Select Category</option>
+                            <option value="General">General</option>
+                            <option value="OBC">OBC</option>
+                            <option value="SC">SC</option>
+                            <option value="ST">ST</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="accommodationType">Accommodation Type *</label>
+                        <select id="accommodationType" name="accommodationType" class="form-control" required onchange="toggleAccommodationOptions()">
+                            <option value="">Select Type</option>
+                            <option value="Hosteler">Hosteler</option>
+                            <option value="Dayscholar">Dayscholar</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Hostel Options -->
+                <div id="hostelOptions" style="display: none;">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="hostelType">Hostel Type</label>
+                            <select id="hostelType" name="hostelType" class="form-control" onchange="updateHostelFee()">
+                                <option value="">Select Hostel Type</option>
+                                <option value="Attached">Attached (₹70,000)</option>
+                                <option value="Non-attached">Non-attached (₹55,000)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transport Options -->
+                <div id="transportOptions" style="display: none;">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="transportType">Transport Type</label>
+                            <select id="transportType" name="transportType" class="form-control" onchange="toggleTransportOptions()">
+                                <option value="">Select Transport</option>
+                                <option value="College Bus">College Bus</option>
+                                <option value="Own Transport">Own Transport</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="busRouteGroup" style="display: none;">
+                            <label for="busRoute">Bus Route</label>
+                            <select id="busRoute" name="busRoute" class="form-control">
+                                <option value="">Select Route</option>
+                                <option value="1">Route 1</option>
+                                <option value="2">Route 2</option>
+                                <option value="3">Route 3</option>
+                                <option value="4">Route 4</option>
+                                <option value="5">Route 5</option>
+                                <option value="6">Route 6</option>
+                                <option value="7">Route 7</option>
+                                <option value="8">Route 8</option>
+                                <option value="9">Route 9</option>
+                                <option value="10">Route 10</option>
+                                <option value="11">Route 11</option>
+                                <option value="12">Route 12</option>
+                                <option value="13">Route 13</option>
+                                <option value="14">Route 14</option>
+                                <option value="15">Route 15</option>
+                                <option value="16">Route 16</option>
+                                <option value="17">Route 17</option>
+                                <option value="18">Route 18</option>
+                                <option value="19">Route 19</option>
+                                <option value="20">Route 20</option>
+                                <option value="21">Route 21</option>
+                                <option value="22">Route 22</option>
+                                <option value="23">Route 23</option>
+                                <option value="24">Route 24</option>
+                                <option value="25">Route 25</option>
+                                <option value="26">Route 26</option>
+                                <option value="27">Route 27</option>
+                                <option value="28">Route 28</option>
+                                <option value="29">Route 29</option>
+                                <option value="30">Route 30</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group" id="busFeeGroup" style="display: none;">
+                        <label for="busFee">Bus Fee</label>
+                        <input type="number" id="busFee" name="busFee" class="form-control" placeholder="Enter bus fee">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="totalFees">Total Fees</label>
+                    <input type="number" id="totalFees" name="totalFees" class="form-control" placeholder="Enter total fees">
+                </div>
+
+                <div class="form-group">
+                    <button type="submit" class="btn btn-success" style="width: 100%;">
+                        <i class="fas fa-user-plus"></i> Add Student
+                    </button>
+                </div>
+            </form>
+            <div id="addStudentResult"></div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentUser = null;
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+            loadDashboardData();
+        });
+
+        // Check authentication
+        async function checkAuth() {
+            try {
+                const response = await fetch('/api/employee/session');
+                const data = await response.json();
+                
+                if (!data.success) {
+                    window.location.href = '/employloginpage';
+                    return;
+                }
+                
+                currentUser = data.user;
+            } catch (error) {
+                console.error('Auth check failed:', error);
+                window.location.href = '/employloginpage';
+            }
+        }
+
+        // Load dashboard data
+        async function loadDashboardData() {
+            await Promise.all([
+                loadStatistics(),
+                loadImmediateComplaints(),
+                loadDueList(),
+                loadRecentTransactions(),
+                loadAllStudents()
+            ]);
+        }
+
+        // Load statistics
+        async function loadStatistics() {
+            try {
+                const response = await fetch('/api/students/list');
+                const data = await response.json();
+                
+                if (data.success) {
+                    document.getElementById('totalStudents').textContent = data.statistics.total;
+                    document.getElementById('paidStudents').textContent = data.statistics.paid;
+                    document.getElementById('pendingStudents').textContent = data.statistics.pending;
+                }
+            } catch (error) {
+                console.error('Error loading statistics:', error);
+            }
+        }
+
+        // Load immediate complaints
+        async function loadImmediateComplaints() {
+            try {
+                const response = await fetch('/api/complaints/immediate');
+                const data = await response.json();
+                
+                const container = document.getElementById('immediateComplaintsList');
+                
+                if (data.success && data.complaints.length > 0) {
+                    document.getElementById('immediateComplaints').textContent = data.complaints.length;
+                    
+                    let html = '<table class="table"><thead><tr><th>Student</th><th>Subject</th><th>Priority</th><th>Date</th></tr></thead><tbody>';
+                    
+                    data.complaints.forEach(complaint => {
+                        html += `
+                            <tr>
+                                <td>${complaint.student_name} (${complaint.student_roll})</td>
+                                <td>${complaint.subject}</td>
+                                <td><span class="priority-badge priority-${complaint.priority}">${complaint.priority}</span></td>
+                                <td>${complaint.created_at}</td>
+                            </tr>
+                        `;
+                    });
+                    
+                    html += '</tbody></table>';
+                    container.innerHTML = html;
+                } else {
+                    container.innerHTML = '<p style="text-align: center; color: var(--text-secondary);">No immediate complaints</p>';
+                    document.getElementById('immediateComplaints').textContent = '0';
+                }
+            } catch (error) {
+                console.error('Error loading immediate complaints:', error);
+                document.getElementById('immediateComplaintsList').innerHTML = '<p style="color: var(--error-color);">Error loading complaints</p>';
+            }
+        }
+
+        // Load due list
+        async function loadDueList() {
+            try {
+                const response = await fetch('/api/students/due-list');
+                const data = await response.json();
+                
+                const container = document.getElementById('dueList');
+                
+                if (data.success && data.students.length > 0) {
+                    let html = '<table class="table"><thead><tr><th>Student</th><th>Branch</th><th>Pending Amount</th><th>Last Updated</th></tr></thead><tbody>';
+                    
+                    data.students.slice(0, 10).forEach(student => {
+                        html += `
+                            <tr>
+                                <td>${student.name} (${student.roll_number})</td>
+                                <td>${student.branch} ${student.section || ''}</td>
+                                <td>₹${student.pending_amount}</td>
+                                <td>${student.updated_at}</td>
+                            </tr>
+                        `;
+                    });
+                    
+                    html += '</tbody></table>';
+                    if (data.students.length > 10) {
+                        html += `<p style="text-align: center; color: var(--text-secondary);">Showing 10 of ${data.students.length} students</p>`;
+                    }
+                    container.innerHTML = html;
+                } else {
+                    container.innerHTML = '<p style="text-align: center; color: var(--text-secondary);">No students with pending fees</p>';
+                }
+            } catch (error) {
+                console.error('Error loading due list:', error);
+                document.getElementById('dueList').innerHTML = '<p style="color: var(--error-color);">Error loading due list</p>';
+            }
+        }
+
+        // Load recent transactions
+        async function loadRecentTransactions() {
+            try {
+                const response = await fetch('/api/students/list');
+                const data = await response.json();
+                
+                const container = document.getElementById('recentTransactions');
+                
+                if (data.success && data.students.length > 0) {
+                    let html = '<table class="table"><thead><tr><th>Student</th><th>Branch</th><th>Paid Amount</th><th>Status</th></tr></thead><tbody>';
+                    
+                    data.students.slice(0, 10).forEach(student => {
+                        const status = student.pending_amount <= 0 ? 'Paid' : 'Pending';
+                        const statusClass = student.pending_amount <= 0 ? 'success' : 'warning';
+                        
+                        html += `
+                            <tr>
+                                <td>${student.name} (${student.roll_number})</td>
+                                <td>${student.branch}</td>
+                                <td>₹${student.paid_amount}</td>
+                                <td><span class="priority-badge priority-${statusClass}">${status}</span></td>
+                            </tr>
+                        `;
+                    });
+                    
+                    html += '</tbody></table>';
+                    container.innerHTML = html;
+                } else {
+                    container.innerHTML = '<p style="text-align: center; color: var(--text-secondary);">No transactions found</p>';
+                }
+            } catch (error) {
+                console.error('Error loading recent transactions:', error);
+                document.getElementById('recentTransactions').innerHTML = '<p style="color: var(--error-color);">Error loading transactions</p>';
+            }
+        }
+
+        // Load all students
+        async function loadAllStudents() {
+            try {
+                const response = await fetch('/api/students/list');
+                const data = await response.json();
+                
+                const container = document.getElementById('allStudents');
+                
+                if (data.success && data.students.length > 0) {
+                    let html = '<table class="table"><thead><tr><th>Name</th><th>Roll No</th><th>Branch</th><th>Fees Status</th></tr></thead><tbody>';
+                    
+                    data.students.slice(0, 10).forEach(student => {
+                        const status = student.pending_amount <= 0 ? 'Paid' : 'Pending';
+                        const statusClass = student.pending_amount <= 0 ? 'success' : 'warning';
+                        
+                        html += `
+                            <tr>
+                                <td>${student.name}</td>
+                                <td>${student.roll_number}</td>
+                                <td>${student.branch}</td>
+                                <td><span class="priority-badge priority-${statusClass}">${status}</span></td>
+                            </tr>
+                        `;
+                    });
+                    
+                    html += '</tbody></table>';
+                    if (data.students.length > 10) {
+                        html += `<p style="text-align: center; color: var(--text-secondary);">Showing 10 of ${data.students.length} students</p>`;
+                    }
+                    container.innerHTML = html;
+                } else {
+                    container.innerHTML = '<p style="text-align: center; color: var(--text-secondary);">No students found</p>';
+                }
+            } catch (error) {
+                console.error('Error loading all students:', error);
+                document.getElementById('allStudents').innerHTML = '<p style="color: var(--error-color);">Error loading students</p>';
+            }
+        }
+
+        // Modal functions
+        function showBulkUploadModal() {
+            document.getElementById('bulkUploadModal').style.display = 'block';
+        }
+
+        function showAddStudentModal() {
+            document.getElementById('addStudentModal').style.display = 'block';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        }
+
+        // Accommodation type toggle
+        function toggleAccommodationOptions() {
+            const accommodationType = document.getElementById('accommodationType').value;
+            const hostelOptions = document.getElementById('hostelOptions');
+            const transportOptions = document.getElementById('transportOptions');
+            
+            if (accommodationType === 'Hosteler') {
+                hostelOptions.style.display = 'block';
+                transportOptions.style.display = 'none';
+            } else if (accommodationType === 'Dayscholar') {
+                hostelOptions.style.display = 'none';
+                transportOptions.style.display = 'block';
+            } else {
+                hostelOptions.style.display = 'none';
+                transportOptions.style.display = 'none';
+            }
+        }
+
+        // Transport type toggle
+        function toggleTransportOptions() {
+            const transportType = document.getElementById('transportType').value;
+            const busRouteGroup = document.getElementById('busRouteGroup');
+            const busFeeGroup = document.getElementById('busFeeGroup');
+            
+            if (transportType === 'College Bus') {
+                busRouteGroup.style.display = 'block';
+                busFeeGroup.style.display = 'block';
+            } else {
+                busRouteGroup.style.display = 'none';
+                busFeeGroup.style.display = 'none';
+            }
+        }
+
+        // Update hostel fee
+        function updateHostelFee() {
+            const hostelType = document.getElementById('hostelType').value;
+            const totalFees = document.getElementById('totalFees');
+            
+            if (hostelType === 'Attached') {
+                totalFees.value = '70000';
+            } else if (hostelType === 'Non-attached') {
+                totalFees.value = '55000';
+            }
+        }
+
+        // Bulk upload form submission
+        document.getElementById('bulkUploadForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData();
+            const fileInput = document.getElementById('bulkFile');
+            
+            if (!fileInput.files[0]) {
+                showAlert('bulkUploadResult', 'Please select a file', 'error');
+                return;
+            }
+            
+            formData.append('file', fileInput.files[0]);
+            
+            try {
+                const response = await fetch('/api/students/bulk-upload', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showAlert('bulkUploadResult', 
+                        `Success! ${data.success_count} students added. ${data.error_count} errors.`, 
+                        'success'
+                    );
+                    loadDashboardData(); // Refresh data
+                } else {
+                    showAlert('bulkUploadResult', data.message, 'error');
+                }
+            } catch (error) {
+                showAlert('bulkUploadResult', 'Upload failed. Please try again.', 'error');
+            }
+        });
+
+        // Add student form submission
+        document.getElementById('addStudentForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData.entries());
+            
+            try {
+                const response = await fetch('/api/students/enhanced', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    showAlert('addStudentResult', 'Student added successfully!', 'success');
+                    e.target.reset();
+                    loadDashboardData(); // Refresh data
+                } else {
+                    showAlert('addStudentResult', result.message, 'error');
+                }
+            } catch (error) {
+                showAlert('addStudentResult', 'Failed to add student. Please try again.', 'error');
+            }
+        });
+
+        // Show alert
+        function showAlert(containerId, message, type) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = `<div class="alert alert-${type}">${message}</div>`;
+            
+            setTimeout(() => {
+                container.innerHTML = '';
+            }, 5000);
+        }
+
+        // Logout function
+        async function logout() {
+            try {
+                await fetch('/api/logout');
+                window.location.href = '/employloginpage';
+            } catch (error) {
+                console.error('Logout error:', error);
+                window.location.href = '/employloginpage';
+            }
+        }
+    </script>
+</body>
+</html>

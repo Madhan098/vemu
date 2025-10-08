@@ -1,0 +1,9 @@
+name,roll_number,gender,branch,section,academic_year,category,student_aadhar,father_name,father_aadhar,mother_name,mother_aadhar,qualification_10th,percentage_10th,qualification_12th,percentage_12th,qualification_diploma,percentage_diploma,accommodation_type,hostel_type,transport_type,bus_route,bus_fee,hostel_fee,total_fees
+John Doe,2024CSE001,Male,CSE,A,2024-25,General,123456789012,Robert Doe,123456789013,Jane Doe,123456789014,SSC,85,Intermediate,78,,,,Hosteler,Attached,,,,70000,150000
+Jane Smith,2024ECE001,Female,ECE,B,2024-25,OBC,123456789015,Michael Smith,123456789016,Sarah Smith,123456789017,SSC,92,Intermediate,88,,,,Dayscholar,,College Bus,5,5000,,120000
+Mike Johnson,2024EEE001,Male,EEE,A,2024-25,SC,123456789018,David Johnson,123456789019,Lisa Johnson,123456789020,SSC,78,Intermediate,82,,,,Hosteler,Non-attached,,,,55000,130000
+Sarah Wilson,2024ME001,Female,ME,C,2024-25,General,123456789021,James Wilson,123456789022,Emma Wilson,123456789023,SSC,88,Intermediate,85,,,,Dayscholar,,Own Transport,,,,,110000
+David Brown,2024CE001,Male,CE,B,2024-25,ST,123456789024,William Brown,123456789025,Olivia Brown,123456789026,SSC,82,Intermediate,79,,,,Hosteler,Attached,,,,70000,150000
+Lisa Davis,2024CSE-AI001,Female,CSE-AI,A,2024-25,General,123456789027,Thomas Davis,123456789028,Mary Davis,123456789029,SSC,90,Intermediate,92,,,,Dayscholar,,College Bus,10,4500,,125000
+Mark Taylor,2024CSE-AI/ML001,Male,CSE-AI/ML,B,2024-25,OBC,123456789030,Robert Taylor,123456789031,Susan Taylor,123456789032,SSC,87,Intermediate,89,,,,Hosteler,Non-attached,,,,55000,140000
+Emma Anderson,2024CSE-AIDS001,Female,CSE-AIDS,C,2024-25,General,123456789033,John Anderson,123456789034,Linda Anderson,123456789035,SSC,91,Intermediate,93,,,,Dayscholar,,College Bus,15,4000,,130000

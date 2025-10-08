@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VEMU Fee Management System - Employee Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.0/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.4.0/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.20/jspdf.plugin.autotable.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #4f46e5;
+            --secondary-color: #6366f1;
+            --success-color: #10b981;
+            --error-color: #ef4444;
+            --warning-color: #f59e0b;
+            --info-color: #3b82f6;
+            --background-color: #f8fafc;
+            --text-primary: #1e293b;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --card-bg: #ffffff;
+            --sidebar-bg: #1e293b;
+            --sidebar-hover: #334155;
+            --gradient-primary: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+            --gradient-success: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            --gradient-warning: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            --gradient-error: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--background-color);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 280px;
+            height: 100vh;
+            background: var(--sidebar-bg);
+            color: white;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .sidebar-header {
+            padding: 2rem 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .sidebar-logo i {
+            font-size: 2rem;
+            color: #10b981;
+        }
+
+        .sidebar-logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #10b981, #34d399);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .welcome-text {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+
+        .sidebar-nav {
+            padding: 1rem 0;
+        }
+
+        .nav-item {
+            display: block;
+            padding: 1rem 1.5rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+            position: relative;
+        }
+
+        .nav-item:hover {
+            background: var(--sidebar-hover);
+            color: white;
+            border-left-color: var(--primary-color);
+        }
+
+        .nav-item.active {
+            background: var(--sidebar-hover);
+            color: white;
+            border-left-color: var(--primary-color);
+        }
+
+        .nav-item i {
+            margin-right: 0.75rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 280px;
+            min-height: 100vh;
+            transition: all 0.3s ease;
+        }
+
+        .top-bar {
+            background: white;
+            padding: 1rem 2rem;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .page-title {
+            font-size: 1.875rem;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page-subtitle {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin-top: 0.25rem;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .logout-btn {
+            background: var(--gradient-error);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Content Area */
+        .content-area {
+            padding: 2rem;
+        }
+
+        /* Dashboard Cards */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .dashboard-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .card-icon.student {
+            background: var(--gradient-primary);
+        }
+
+        .card-icon.fee {
+            background: var(--gradient-success);
+        }
+
+        .card-icon.verification {
+            background: var(--gradient-warning);
+        }
+
+        .card-icon.bulk {
+            background: var(--gradient-error);
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .card-description {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .card-btn {
+            width: 100%;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .card-btn.primary {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .card-btn.success {
+            background: var(--gradient-success);
+            color: white;
+        }
+
+        .card-btn.warning {
+            background: var(--gradient-warning);
+            color: white;
+        }
+
+        .card-btn.error {
+            background: var(--gradient-error);
+            color: white;
+        }
+
+        .card-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Statistics Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.25rem;
+            color: white;
+        }
+
+        .stat-icon.total {
+            background: var(--gradient-primary);
+        }
+
+        .stat-icon.paid {
+            background: var(--gradient-success);
+        }
+
+        .stat-icon.pending {
+            background: var(--gradient-warning);
+        }
+
+        .stat-icon.complaints {
+            background: var(--gradient-error);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: var(--card-bg);
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-xl);
+            position: relative;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .close {
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: color 0.3s ease;
+        }
+
+        .close:hover {
+            color: var(--error-color);
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: var(--card-bg);
+            color: var(--text-primary);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        /* File Upload */
+        .file-upload {
+            border: 2px dashed var(--border-color);
+            border-radius: 12px;
+            padding: 3rem 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            background: var(--background-color);
+        }
+
+        .file-upload:hover {
+            border-color: var(--primary-color);
+            background: rgba(79, 70, 229, 0.05);
+        }
+
+        .file-upload.dragover {
+            border-color: var(--primary-color);
+            background: rgba(79, 70, 229, 0.1);
+        }
+
+        .file-upload i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .file-upload p {
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .file-upload small {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        /* Alert Styles */
+        .alert {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border: 1px solid;
+        }
+
+        .alert-success {
+            background: #f0fdf4;
+            color: #166534;
+            border-color: #bbf7d0;
+        }
+
+        .alert-error {
+            background: #fef2f2;
+            color: #dc2626;
+            border-color: #fecaca;
+        }
+
+        .alert-warning {
+            background: #fef3c7;
+            color: #d97706;
+            border-color: #fed7aa;
+        }
+
+        /* Table Styles */
+        .table-container {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            margin-top: 2rem;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .table th,
+        .table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .table th {
+            background: var(--background-color);
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .table tbody tr:hover {
+            background: var(--background-color);
+        }
+
+        /* Priority Badges */
+        .priority-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .priority-immediate {
+            background: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+        }
+
+        .priority-24hrs {
+            background: #fef3c7;
+            color: #d97706;
+            border: 1px solid #fed7aa;
+        }
+
+        .priority-normal {
+            background: #f0f9ff;
+            color: #0369a1;
+            border: 1px solid #bae6fd;
+        }
+
+        /* Loading Spinner */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .spinner {
+            border: 4px solid var(--border-color);
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                margin: 10% auto;
+                width: 95%;
+            }
+        }
+
+        /* Mobile Menu Toggle */
+        .mobile-menu-toggle {
+            display: none;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            padding: 0.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-toggle {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h1>VEMU</h1>
+            </div>
+            <div class="welcome-text">Welcome, Employee</div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" onclick="showSection('dashboard')">
+                <i class="fas fa-home"></i> Home
+            </a>
+            <a href="#" class="nav-item" onclick="showSection('data')">
+                <i class="fas fa-database"></i> Data Management
+            </a>
+            <a href="#" class="nav-item" onclick="showSection('information')">
+                <i class="fas fa-info-circle"></i> Information
+            </a>
+            <a href="#" class="nav-item" onclick="showSection('complaints')">
+                <i class="fas fa-comment-dots"></i> Complaints
+            </a>
+            <a href="#" class="nav-item" onclick="showSection('receipts')">
+                <i class="fas fa-file-invoice"></i> Fee Receipts
+            </a>
+            <a href="#" class="nav-item" onclick="showSection('announcements')">
+                <i class="fas fa-bullhorn"></i> Announcements
+            </a>
+            <a href="#" class="nav-item" onclick="showSection('profile')">
+                <i class="fas fa-user"></i> Profile
+            </a>
+            <a href="#" class="nav-item" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div>
+                <button class="mobile-menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 class="page-title">Student Management System</h1>
+                <p class="page-subtitle">Welcome to the comprehensive student fee management portal</p>
+            </div>
+            <div class="user-info">
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content-area">
+            <!-- Dashboard Section -->
+            <div id="dashboard-section" class="section">
+                <!-- Statistics Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon total">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-value" id="totalStudents">0</div>
+                        <div class="stat-label">Total Students</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon paid">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-value" id="paidStudents">0</div>
+                        <div class="stat-label">Fees Paid</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon pending">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-value" id="pendingStudents">0</div>
+                        <div class="stat-label">Pending Fees</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon complaints">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="stat-value" id="immediateComplaints">0</div>
+                        <div class="stat-label">Immediate Complaints</div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Cards -->
+                <div class="dashboard-grid">
+                    <!-- Student Details Entry -->
+                    <div class="dashboard-card">
+                        <div class="card-icon student">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3 class="card-title">Student Details Entry</h3>
+                        <p class="card-description">Register new students and manage existing records with comprehensive information including personal details, qualifications, and accommodation preferences.</p>
+                        <button class="card-btn primary" onclick="showAddStudentModal()">
+                            <i class="fas fa-user-plus"></i> ENTER DETAILS
+                        </button>
+                    </div>
+
+                    <!-- Fee Updates -->
+                    <div class="dashboard-card">
+                        <div class="card-icon fee">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <h3 class="card-title">Fee Updates</h3>
+                        <p class="card-description">Update and track student fee payments, manage transactions, and generate reports for financial management.</p>
+                        <button class="card-btn success" onclick="showSection('data')">
+                            <i class="fas fa-edit"></i> UPDATE FEE
+                        </button>
+                    </div>
+
+                    <!-- Online Fee Verification -->
+                    <div class="dashboard-card">
+                        <div class="card-icon verification">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h3 class="card-title">Online Fee Verification</h3>
+                        <p class="card-description">Verify and process online fee payments, review transaction details, and manage payment confirmations.</p>
+                        <button class="card-btn warning" onclick="showSection('data')">
+                            <i class="fas fa-arrow-right"></i> ENTER
+                        </button>
+                    </div>
+
+                    <!-- Bulk Student Registration -->
+                    <div class="dashboard-card">
+                        <div class="card-icon bulk">
+                            <i class="fas fa-file-upload"></i>
+                        </div>
+                        <h3 class="card-title">Bulk Student Registration</h3>
+                        <p class="card-description">Upload CSV or Excel files to register multiple students at once. Supports all student fields including qualifications and accommodation details.</p>
+                        <button class="card-btn error" onclick="showBulkUploadModal()">
+                            <i class="fas fa-upload"></i> BULK UPLOAD
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Recent Activity Tables -->
+                <div class="table-container">
+                    <div style="padding: 1.5rem; border-bottom: 1px solid var(--border-color);">
+                        <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--text-primary);">Recent Activity</h3>
+                    </div>
+                    <div id="recentActivity">
+                        <div class="loading">
+                            <div class="spinner"></div>
+                            <p>Loading recent activity...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Management Section -->
+            <div id="data-section" class="section" style="display: none;">
+                <h2 style="margin-bottom: 2rem; font-size: 1.875rem; font-weight: 700; color: var(--text-primary);">Data Management</h2>
+                <div id="dataContent">
+                    <div class="loading">
+                        <div class="spinner"></div>
+                        <p>Loading data...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Complaints Section -->
+            <div id="complaints-section" class="section" style="display: none;">
+                <h2 style="margin-bottom: 2rem; font-size: 1.875rem; font-weight: 700; color: var(--text-primary);">Complaints Management</h2>
+                <div id="complaintsContent">
+                    <div class="loading">
+                        <div class="spinner"></div>
+                        <p>Loading complaints...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Other sections placeholder -->
+            <div id="information-section" class="section" style="display: none;">
+                <h2 style="margin-bottom: 2rem; font-size: 1.875rem; font-weight: 700; color: var(--text-primary);">Information</h2>
+                <p style="color: var(--text-secondary);">Information section content will be loaded here.</p>
+            </div>
+
+            <div id="receipts-section" class="section" style="display: none;">
+                <h2 style="margin-bottom: 2rem; font-size: 1.875rem; font-weight: 700; color: var(--text-primary);">Fee Receipts</h2>
+                <p style="color: var(--text-secondary);">Fee receipts section content will be loaded here.</p>
+            </div>
+
+            <div id="announcements-section" class="section" style="display: none;">
+                <h2 style="margin-bottom: 2rem; font-size: 1.875rem; font-weight: 700; color: var(--text-primary);">Announcements</h2>
+                <p style="color: var(--text-secondary);">Announcements section content will be loaded here.</p>
+            </div>
+
+            <div id="profile-section" class="section" style="display: none;">
+                <h2 style="margin-bottom: 2rem; font-size: 1.875rem; font-weight: 700; color: var(--text-primary);">Profile</h2>
+                <p style="color: var(--text-secondary);">Profile section content will be loaded here.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bulk Upload Modal -->
+    <div id="bulkUploadModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Bulk Student Registration</h3>
+                <span class="close" onclick="closeModal('bulkUploadModal')">&times;</span>
+            </div>
+            <form id="bulkUploadForm" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label>Upload CSV/Excel File</label>
+                    <div style="margin-bottom: 1rem;">
+                        <a href="/static/sample_students.csv" download class="card-btn primary" style="width: auto; display: inline-flex; align-items: center; gap: 0.5rem;">
+                            <i class="fas fa-download"></i> Download Sample CSV Template
+                        </a>
+                    </div>
+                    <div class="file-upload" onclick="document.getElementById('bulkFile').click()">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Click to upload or drag and drop your file</p>
+                        <small>Supports CSV, XLS, XLSX files</small>
+                        <input type="file" id="bulkFile" name="file" accept=".csv,.xlsx,.xls" style="display: none;">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="card-btn success" style="width: 100%;">
+                        <i class="fas fa-upload"></i> Upload Students
+                    </button>
+                </div>
+            </form>
+            <div id="bulkUploadResult"></div>
+        </div>
+    </div>
+
+    <!-- Add Student Modal -->
+    <div id="addStudentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Add New Student</h3>
+                <span class="close" onclick="closeModal('addStudentModal')">&times;</span>
+            </div>
+            <form id="addStudentForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="studentName">Student Name *</label>
+                        <input type="text" id="studentName" name="name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="rollNumber">Roll Number *</label>
+                        <input type="text" id="rollNumber" name="rollNumber" class="form-control" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="gender">Gender *</label>
+                        <select id="gender" name="gender" class="form-control" required>
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="branch">Branch *</label>
+                        <select id="branch" name="branch" class="form-control" required>
+                            <option value="">Select Branch</option>
+                            <option value="CSE">CSE</option>
+                            <option value="ECE">ECE</option>
+                            <option value="EEE">EEE</option>
+                            <option value="ME">ME</option>
+                            <option value="CE">CE</option>
+                            <option value="CSE-AI">CSE-AI</option>
+                            <option value="CSE-AI/ML">CSE-AI/ML</option>
+                            <option value="CSE-AIDS">CSE-AIDS</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="section">Section</label>
+                        <select id="section" name="section" class="form-control">
+                            <option value="">Select Section</option>
+                            <option value="A">A</option>
+                            <option value="B">B</option>
+                            <option value="C">C</option>
+                            <option value="D">D</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="academicYear">Academic Year *</label>
+                        <input type="text" id="academicYear" name="academicYear" class="form-control" placeholder="2024-25" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="category">Category *</label>
+                        <select id="category" name="category" class="form-control" required>
+                            <option value="">Select Category</option>
+                            <option value="General">General</option>
+                            <option value="OBC">OBC</option>
+                            <option value="SC">SC</option>
+                            <option value="ST">ST</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="accommodationType">Accommodation Type *</label>
+                        <select id="accommodationType" name="accommodationType" class="form-control" required onchange="toggleAccommodationOptions()">
+                            <option value="">Select Type</option>
+                            <option value="Hosteler">Hosteler</option>
+                            <option value="Dayscholar">Dayscholar</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Hostel Options -->
+                <div id="hostelOptions" style="display: none;">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="hostelType">Hostel Type</label>
+                            <select id="hostelType" name="hostelType" class="form-control" onchange="updateHostelFee()">
+                                <option value="">Select Hostel Type</option>
+                                <option value="Attached">Attached (₹70,000)</option>
+                                <option value="Non-attached">Non-attached (₹55,000)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transport Options -->
+                <div id="transportOptions" style="display: none;">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="transportType">Transport Type</label>
+                            <select id="transportType" name="transportType" class="form-control" onchange="toggleTransportOptions()">
+                                <option value="">Select Transport</option>
+                                <option value="College Bus">College Bus</option>
+                                <option value="Own Transport">Own Transport</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="busRouteGroup" style="display: none;">
+                            <label for="busRoute">Bus Route</label>
+                            <select id="busRoute" name="busRoute" class="form-control">
+                                <option value="">Select Route</option>
+                                <option value="1">Route 1</option>
+                                <option value="2">Route 2</option>
+                                <option value="3">Route 3</option>
+                                <option value="4">Route 4</option>
+                                <option value="5">Route 5</option>
+                                <option value="6">Route 6</option>
+                                <option value="7">Route 7</option>
+                                <option value="8">Route 8</option>
+                                <option value="9">Route 9</option>
+                                <option value="10">Route 10</option>
+                                <option value="11">Route 11</option>
+                                <option value="12">Route 12</option>
+                                <option value="13">Route 13</option>
+                                <option value="14">Route 14</option>
+                                <option value="15">Route 15</option>
+                                <option value="16">Route 16</option>
+                                <option value="17">Route 17</option>
+                                <option value="18">Route 18</option>
+                                <option value="19">Route 19</option>
+                                <option value="20">Route 20</option>
+                                <option value="21">Route 21</option>
+                                <option value="22">Route 22</option>
+                                <option value="23">Route 23</option>
+                                <option value="24">Route 24</option>
+                                <option value="25">Route 25</option>
+                                <option value="26">Route 26</option>
+                                <option value="27">Route 27</option>
+                                <option value="28">Route 28</option>
+                                <option value="29">Route 29</option>
+                                <option value="30">Route 30</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group" id="busFeeGroup" style="display: none;">
+                        <label for="busFee">Bus Fee</label>
+                        <input type="number" id="busFee" name="busFee" class="form-control" placeholder="Enter bus fee">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="totalFees">Total Fees</label>
+                    <input type="number" id="totalFees" name="totalFees" class="form-control" placeholder="Enter total fees">
+                </div>
+
+                <div class="form-group">
+                    <button type="submit" class="card-btn success" style="width: 100%;">
+                        <i class="fas fa-user-plus"></i> Add Student
+                    </button>
+                </div>
+            </form>
+            <div id="addStudentResult"></div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentUser = null;
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+        });
+
+        // Check authentication
+        async function checkAuth() {
+            try {
+                const response = await fetch('/api/employee/session');
+                const data = await response.json();
+                
+                if (!data.success) {
+                    // If not authenticated, redirect to login page
+                    window.location.href = '/employloginpage';
+                    return;
+                }
+                
+                currentUser = data.user;
+                // Load dashboard data only if authenticated
+                loadDashboardData();
+            } catch (error) {
+                console.error('Auth check failed:', error);
+                window.location.href = '/employloginpage';
+            }
+        }
+
+        // Load dashboard data
+        async function loadDashboardData() {
+            await Promise.all([
+                loadStatistics(),
+                loadRecentActivity()
+            ]);
+        }
+
+        // Load statistics
+        async function loadStatistics() {
+            try {
+                const response = await fetch('/api/students/list');
+                const data = await response.json();
+                
+                if (data.success) {
+                    document.getElementById('totalStudents').textContent = data.statistics.total;
+                    document.getElementById('paidStudents').textContent = data.statistics.paid;
+                    document.getElementById('pendingStudents').textContent = data.statistics.pending;
+                }
+            } catch (error) {
+                console.error('Error loading statistics:', error);
+            }
+        }
+
+        // Load recent activity
+        async function loadRecentActivity() {
+            try {
+                const response = await fetch('/api/students/due-list');
+                const data = await response.json();
+                
+                const container = document.getElementById('recentActivity');
+                
+                if (data.success && data.students.length > 0) {
+                    let html = '<table class="table"><thead><tr><th>Student</th><th>Branch</th><th>Pending Amount</th><th>Last Updated</th></tr></thead><tbody>';
+                    
+                    data.students.slice(0, 10).forEach(student => {
+                        html += `
+                            <tr>
+                                <td>${student.name} (${student.roll_number})</td>
+                                <td>${student.branch} ${student.section || ''}</td>
+                                <td>₹${student.pending_amount}</td>
+                                <td>${student.updated_at}</td>
+                            </tr>
+                        `;
+                    });
+                    
+                    html += '</tbody></table>';
+                    container.innerHTML = html;
+                } else {
+                    container.innerHTML = '<div style="padding: 2rem; text-align: center; color: var(--text-secondary);">No recent activity</div>';
+                }
+            } catch (error) {
+                console.error('Error loading recent activity:', error);
+                document.getElementById('recentActivity').innerHTML = '<div style="padding: 2rem; text-align: center; color: var(--error-color);">Error loading recent activity</div>';
+            }
+        }
+
+        // Show section
+        function showSection(sectionName) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.style.display = 'none';
+            });
+
+            // Show selected section
+            const selectedSection = document.getElementById(sectionName + '-section');
+            if (selectedSection) {
+                selectedSection.style.display = 'block';
+            }
+
+            // Update active nav item
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            const activeItem = document.querySelector(`[onclick="showSection('${sectionName}')"]`);
+            if (activeItem) {
+                activeItem.classList.add('active');
+            }
+
+            // Load section-specific data
+            if (sectionName === 'complaints') {
+                loadComplaints();
+            } else if (sectionName === 'data') {
+                loadDataManagement();
+            }
+        }
+
+        // Load complaints
+        async function loadComplaints() {
+            try {
+                const response = await fetch('/api/complaints/immediate');
+                const data = await response.json();
+                
+                const container = document.getElementById('complaintsContent');
+                
+                if (data.success && data.complaints.length > 0) {
+                    document.getElementById('immediateComplaints').textContent = data.complaints.length;
+                    
+                    let html = '<table class="table"><thead><tr><th>Student</th><th>Subject</th><th>Priority</th><th>Date</th><th>Status</th></tr></thead><tbody>';
+                    
+                    data.complaints.forEach(complaint => {
+                        html += `
+                            <tr>
+                                <td>${complaint.student_name} (${complaint.student_roll})</td>
+                                <td>${complaint.subject}</td>
+                                <td><span class="priority-badge priority-${complaint.priority}">${complaint.priority}</span></td>
+                                <td>${complaint.created_at}</td>
+                                <td><span class="priority-badge priority-${complaint.status}">${complaint.status}</span></td>
+                            </tr>
+                        `;
+                    });
+                    
+                    html += '</tbody></table>';
+                    container.innerHTML = html;
+                } else {
+                    container.innerHTML = '<div style="padding: 2rem; text-align: center; color: var(--text-secondary);">No complaints found</div>';
+                    document.getElementById('immediateComplaints').textContent = '0';
+                }
+            } catch (error) {
+                console.error('Error loading complaints:', error);
+                document.getElementById('complaintsContent').innerHTML = '<div style="padding: 2rem; text-align: center; color: var(--error-color);">Error loading complaints</div>';
+            }
+        }
+
+        // Load data management
+        async function loadDataManagement() {
+            try {
+                const response = await fetch('/api/students/list');
+                const data = await response.json();
+                
+                const container = document.getElementById('dataContent');
+                
+                if (data.success && data.students.length > 0) {
+                    let html = '<table class="table"><thead><tr><th>Name</th><th>Roll No</th><th>Branch</th><th>Fees Status</th><th>Actions</th></tr></thead><tbody>';
+                    
+                    data.students.forEach(student => {
+                        const status = student.pending_amount <= 0 ? 'Paid' : 'Pending';
+                        const statusClass = student.pending_amount <= 0 ? 'success' : 'warning';
+                        
+                        html += `
+                            <tr>
+                                <td>${student.name}</td>
+                                <td>${student.roll_number}</td>
+                                <td>${student.branch}</td>
+                                <td><span class="priority-badge priority-${statusClass}">${status}</span></td>
+                                <td>
+                                    <button class="card-btn primary" style="padding: 0.25rem 0.75rem; font-size: 0.8rem;" onclick="editStudent('${student.roll_number}')">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </button>
+                                </td>
+                            </tr>
+                        `;
+                    });
+                    
+                    html += '</tbody></table>';
+                    container.innerHTML = html;
+                } else {
+                    container.innerHTML = '<div style="padding: 2rem; text-align: center; color: var(--text-secondary);">No students found</div>';
+                }
+            } catch (error) {
+                console.error('Error loading data management:', error);
+                document.getElementById('dataContent').innerHTML = '<div style="padding: 2rem; text-align: center; color: var(--error-color);">Error loading data</div>';
+            }
+        }
+
+        // Modal functions
+        function showBulkUploadModal() {
+            document.getElementById('bulkUploadModal').style.display = 'block';
+        }
+
+        function showAddStudentModal() {
+            document.getElementById('addStudentModal').style.display = 'block';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        }
+
+        // Toggle sidebar on mobile
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('open');
+        }
+
+        // Accommodation type toggle
+        function toggleAccommodationOptions() {
+            const accommodationType = document.getElementById('accommodationType').value;
+            const hostelOptions = document.getElementById('hostelOptions');
+            const transportOptions = document.getElementById('transportOptions');
+            
+            if (accommodationType === 'Hosteler') {
+                hostelOptions.style.display = 'block';
+                transportOptions.style.display = 'none';
+            } else if (accommodationType === 'Dayscholar') {
+                hostelOptions.style.display = 'none';
+                transportOptions.style.display = 'block';
+            } else {
+                hostelOptions.style.display = 'none';
+                transportOptions.style.display = 'none';
+            }
+        }
+
+        // Transport type toggle
+        function toggleTransportOptions() {
+            const transportType = document.getElementById('transportType').value;
+            const busRouteGroup = document.getElementById('busRouteGroup');
+            const busFeeGroup = document.getElementById('busFeeGroup');
+            
+            if (transportType === 'College Bus') {
+                busRouteGroup.style.display = 'block';
+                busFeeGroup.style.display = 'block';
+            } else {
+                busRouteGroup.style.display = 'none';
+                busFeeGroup.style.display = 'none';
+            }
+        }
+
+        // Update hostel fee
+        function updateHostelFee() {
+            const hostelType = document.getElementById('hostelType').value;
+            const totalFees = document.getElementById('totalFees');
+            
+            if (hostelType === 'Attached') {
+                totalFees.value = '70000';
+            } else if (hostelType === 'Non-attached') {
+                totalFees.value = '55000';
+            }
+        }
+
+        // Bulk upload form submission
+        document.getElementById('bulkUploadForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData();
+            const fileInput = document.getElementById('bulkFile');
+            
+            if (!fileInput.files[0]) {
+                showAlert('bulkUploadResult', 'Please select a file', 'error');
+                return;
+            }
+            
+            formData.append('file', fileInput.files[0]);
+            
+            try {
+                const response = await fetch('/api/students/bulk-upload', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showAlert('bulkUploadResult', 
+                        `Success! ${data.success_count} students added. ${data.error_count} errors.`, 
+                        'success'
+                    );
+                    loadDashboardData(); // Refresh data
+                } else {
+                    showAlert('bulkUploadResult', data.message, 'error');
+                }
+            } catch (error) {
+                showAlert('bulkUploadResult', 'Upload failed. Please try again.', 'error');
+            }
+        });
+
+        // Add student form submission
+        document.getElementById('addStudentForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData.entries());
+            
+            try {
+                const response = await fetch('/api/students/enhanced', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    showAlert('addStudentResult', 'Student added successfully!', 'success');
+                    e.target.reset();
+                    loadDashboardData(); // Refresh data
+                } else {
+                    showAlert('addStudentResult', result.message, 'error');
+                }
+            } catch (error) {
+                showAlert('addStudentResult', 'Failed to add student. Please try again.', 'error');
+            }
+        });
+
+        // Show alert
+        function showAlert(containerId, message, type) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = `<div class="alert alert-${type}">${message}</div>`;
+            
+            setTimeout(() => {
+                container.innerHTML = '';
+            }, 5000);
+        }
+
+        // Edit student function
+        function editStudent(rollNumber) {
+            alert(`Edit functionality for student ${rollNumber} will be implemented.`);
+        }
+
+        // Logout function
+        async function logout() {
+            try {
+                const response = await fetch('/api/logout');
+                const data = await response.json();
+                if (data.success) {
+                    window.location.href = data.redirect || '/';
+                } else {
+                    window.location.href = '/';
+                }
+            } catch (error) {
+                console.error('Logout error:', error);
+                window.location.href = '/';
+            }
+        }
+    </script>
+</body>
+</html>
